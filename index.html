@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kel Vai às Compras</title>
-<meta name="claude:search" content="Kel Vai às Compras: vitrine de achados de moda feminina com links para Shopee e Shein: vestidos, blusas, calçados, bolsas e acessórios. Cada peça tem um número citado nos vídeos. A visitante busca peças ou números, filtra por categoria e abre o produto na loja. Visual editorial e clean, feito primeiro para o celular, em off-white, areia e rosé, com títulos em serifa elegante, como uma revista de moda.">
+<meta name="claude:search" content="Kel Vai às Compras: vitrine de achados de moda feminina, com banner de fotos de looks reais animadas, e links para Shopee e Shein: vestidos, blusas, calçados, bolsas e acessórios. Cada peça tem um número citado nos vídeos. A visitante busca peças ou números, filtra por categoria e abre o produto na loja. Visual editorial e clean, feito primeiro para o celular, em off-white, areia e rosé, com títulos em serifa elegante, como uma revista de moda.">
 <meta name="description" content="Achadinhos de moda feminina da Shopee e da Shein escolhidos pela Kel: vestidos, blusas, calçados, bolsas e acessórios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,9 +66,15 @@ nav.cats a{color:var(--rose)}
 .banner h1 em{color:var(--rose)}
 .banner p{font-size:17px;color:var(--mute);max-width:28em;margin:22px 0 30px}
 .cta{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:var(--darkink);text-decoration:none;font-size:14px;font-weight:400;letter-spacing:.03em;padding:14px 26px;border-radius:999px;min-height:48px}
-.art{position:relative;background:var(--rosebg);min-height:320px}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-@media(max-width:760px){.hero{padding-top:12px}.banner{grid-template-columns:1fr;min-height:0}.banner .txt{padding:30px 22px 26px}.banner h1{font-size:40px}.banner p{font-size:16px;margin:14px 0 22px}.art{min-height:210px}}
+.art{position:relative;background:var(--rosebg);min-height:320px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:18px}
+.ph{position:relative;overflow:hidden;border-radius:3px;background:#ddd;opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
+.ph:nth-child(2){margin-top:28px;margin-bottom:-10px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;animation:zoom 14s ease-in-out calc(var(--d) * 8) infinite alternate}
+.chip{position:absolute;left:28px;bottom:28px;background:var(--card);color:var(--ink);font-size:13px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px #2b242022;opacity:0;animation:rise .8s .9s forwards}
+.chip b{font-weight:500;color:var(--rose)}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12) translateY(-2%)}}
+@media(max-width:760px){.hero{padding-top:12px}.banner{grid-template-columns:1fr;min-height:0}.banner .txt{padding:30px 22px 26px}.banner h1{font-size:40px}.banner p{font-size:16px;margin:14px 0 22px}.art{min-height:300px;padding:12px;gap:8px}.chip{left:16px;bottom:16px;font-size:12px}}
 </style>
 <section class="hero">
   <div class="wrap">
@@ -79,25 +85,11 @@ nav.cats a{color:var(--rose)}
         <p>Peças escolhidas a dedo na Shopee e na Shein para montar looks bonitos, atuais e acessíveis. Viu no vídeo? Está aqui.</p>
         <a class="cta" href="#destaques">Ver os achados <span aria-hidden="true">→</span></a>
       </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="300" cy="215" r="160" fill="#e9d3cb" stroke="none"/>
-          <path d="M70 70h380" stroke="#2b2420" stroke-width="2.5"/>
-          <g stroke="#2b2420" stroke-width="2">
-            <path d="M190 70v14m0 0c-8 0-10 6-6 9l-52 26m58-35c8 0 10 6 6 9l52 26"/>
-            <path d="M190 96c-10 0-14 5-14 5l-22 12 18 6 3 26-40 160h110l-40-160 3-26 18-6-22-12s-4-5-14-5z" fill="#fbf8f4"/>
-            <path d="M172 145h36"/>
-            <path d="M160 250c20 8 40 8 60 0M148 290c28 10 56 10 84 0" stroke="#b9837a"/>
-          </g>
-          <g stroke="#2b2420" stroke-width="2">
-            <path d="M340 70v14m0 0c-8 0-10 6-6 9l-48 24m54-33c8 0 10 6 6 9l48 24"/>
-            <path d="M322 100l-30 12-20 44 18 8 12-22v104h76V142l12 22 18-8-20-44-30-12c-4 10-32 10-36 0z" fill="#b9837a" stroke="#2b2420"/>
-            <path d="M340 114v60" stroke="#fbf8f4" stroke-width="1.5"/>
-          </g>
-          <g transform="translate(250 318)" stroke="#2b2420" stroke-width="2"><path d="M22 34c0-30 56-30 56 0" /><rect x="6" y="34" width="88" height="62" rx="6" fill="#2b2420"/><path d="M42 52h16" stroke="#d9b98a" stroke-width="4"/></g>
-          <g transform="translate(376 318)" stroke="#2b2420" stroke-width="2"><path d="M0 40c20 0 34 12 46 22h18c4 0 6 3 6 6v4H12l-4-12-3 12H0z" fill="#fbf8f4"/><path d="M14 72 8 92" /></g>
-          <g transform="translate(96 352)" stroke="#d9b98a" stroke-width="2.5"><circle cx="14" cy="26" r="14"/><circle cx="56" cy="26" r="14"/><path d="M14 4v8M56 4v8"/></g>
-        </svg>
+      <div class="art">
+        <a class="ph" href="#halloween" style="--d:0s"><img src="img/hero-1.jpg" alt="Look com vestido preto de gola e punhos brancos"></a>
+        <a class="ph" href="#halloween" style="--d:.15s"><img src="img/hero-2.jpg" alt="Look com vestido estampa de cartas"></a>
+        <a class="ph" href="#halloween" style="--d:.3s"><img src="img/hero-3.jpg" alt="Look com vestido gótico de esqueleto"></a>
+        <span class="chip">Looks reais do canal <b>→ ver as peças</b></span>
       </div>
     </div>
   </div>
@@ -138,6 +130,8 @@ nav.cats a{color:var(--rose)}
 .pic img{width:100%;height:100%;object-fit:contain}
 .sold .pic img{filter:saturate(.7);opacity:.7}
 .soldtag{position:absolute;left:0;right:0;bottom:0;background:var(--dark);color:var(--darkink);text-align:center;font-size:13px;padding:8px}
+.band{display:inline-block;font-size:12px;font-weight:400;color:var(--ink);background:var(--soft);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.sug .band{margin-top:4px;background:var(--card)}
 .hint{font-size:13px;color:var(--mute);margin:-6px 0 10px}
 .btn.alt{background:var(--dark);border-color:var(--dark);color:var(--darkink)}
 .sug{display:flex;gap:10px;align-items:center;background:var(--rosebg);padding:8px;border-radius:3px;margin-bottom:10px;font-size:13px;line-height:1.35}
@@ -213,20 +207,21 @@ const COLS=[
 
 /* PRODUTOS
    id = número da peça (citado nos vídeos novos) · n = nome · c = categoria · col = coleção
-   img = foto em img/ · p = preço (ou null para "ver preço na loja") · o = preço antigo
+   pr = preço de referência, só para a faixa (até R$ 50 / R$ 50 a 100 / acima de R$ 100) · img = foto em img/ · p = preço (ou null para "ver preço na loja") · o = preço antigo
    shopee / shein = links de afiliada
    esgotado: true  → mostra "Esgotado"; alt = {n:'nome da sugestão', img:'foto em img/', link:'link de afiliada'} · bg = cor de fundo da foto */
 const P=[
 {id:1,n:'Vestido preto com gola e punhos brancos',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-gola-branca.jpg',p:null,shein:'https://onelink.shein.com/64/6bcvjdqpjr0j?ismg_ol=DPxU2wwcTuA_01_KOC-C'},
 {id:2,n:'Vestido de alcinha com estampa de fantasmas',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-fantasmas.jpg',p:null,shein:'https://onelink.shein.com/64/6bcvq4fhoifu?ismg_ol=4xVWQamysxV_01_KOC-C'},
-{id:3,n:'Vestido regata verde com estampa de monstro',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-monstro-verde.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido gótico de manga longa com estampa de esqueleto',img:'img/halloween-vestido-esqueleto.jpg',link:'https://onelink.shein.com/64/6bcwsfm4da0z?ismg_ol=L1pR22beh6H_01_KOC-C'}},  /* preços vistos em 15/12: verde R$ 39,03 · esqueleto R$ 45,34 */
-{id:4,n:'Vestido gótico de vampira com mangas de morcego',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-vampira.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido gótico com mangas de morcego e estampa, decote amarrado',img:'img/halloween-vestido-morcego-romwe.jpg',link:'https://onelink.shein.com/64/6bcypln4iiw3?ismg_ol=LlsLXsV2Vas_01_KOC-C'}}  /* preços vistos em 15/12: vampira R$ 82,67 · morcego R$ 43,78 */,
-{id:5,n:'Vestido estampa de cartas com alças finas',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-cartas.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido estampa de cartas de manga longa (plus size, do G ao G5)',img:'img/halloween-vestido-cartas-plus.jpg',link:'https://onelink.shein.com/64/6bczxa6r1tt1?ismg_ol=CvHeAOkMnix_01_KOC-C'}}  /* preços vistos em 15/12: cartas R$ 65,40 · cartas plus R$ 100,13 */
+{id:3,n:'Vestido regata verde com estampa de monstro',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-monstro-verde.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido gótico de manga longa com estampa de esqueleto',pr:45.34,img:'img/halloween-vestido-esqueleto.jpg',link:'https://onelink.shein.com/64/6bcwsfm4da0z?ismg_ol=L1pR22beh6H_01_KOC-C'}},  /* preços vistos em 15/12: verde R$ 39,03 · esqueleto R$ 45,34 */
+{id:4,n:'Vestido gótico de vampira com mangas de morcego',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-vampira.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido gótico com mangas de morcego e estampa, decote amarrado',pr:43.78,img:'img/halloween-vestido-morcego-romwe.jpg',link:'https://onelink.shein.com/64/6bcypln4iiw3?ismg_ol=LlsLXsV2Vas_01_KOC-C'}}  /* preços vistos em 15/12: vampira R$ 82,67 · morcego R$ 43,78 */,
+{id:5,n:'Vestido estampa de cartas com alças finas',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-cartas.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido estampa de cartas de manga longa (plus size, do G ao G5)',pr:100.13,img:'img/halloween-vestido-cartas-plus.jpg',link:'https://onelink.shein.com/64/6bczxa6r1tt1?ismg_ol=CvHeAOkMnix_01_KOC-C'}}  /* preços vistos em 15/12: cartas R$ 65,40 · cartas plus R$ 100,13 */
 ];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const band=v=>v<=50?'até R$ 50':v<=100?'R$ 50 a R$ 100':'acima de R$ 100';
 const used=CATS.filter(c=>P.some(x=>x.c===c));
 let cat='Todos',q='',col='';
 
@@ -236,12 +231,12 @@ function card(x){
   let btns='';
   if(sold){btns=x.alt?`<a class="btn alt" href="${esc(x.alt.link)}" target="_blank" rel="noopener sponsored">Ver o parecido na Shein</a>`:'';}
   else btns=(x.shopee?`<a class="btn shopee" href="${esc(x.shopee)}" target="_blank" rel="noopener sponsored">Ver na Shopee</a>`:'')+(x.shein?`<a class="btn shein" href="${esc(x.shein)}" target="_blank" rel="noopener sponsored">Ver na Shein</a>`:'');
-  const price=sold?'':(x.p?`<span class="price">${brl(x.p)}</span>${x.o?`<span class="old">${brl(x.o)}</span>`:''}`:'<span class="old" style="text-decoration:none">Preço atualizado na loja</span>');
+  const price=sold?'':(x.p?`<span class="price">${brl(x.p)}</span>${x.o?`<span class="old">${brl(x.o)}</span>`:''}`:(x.pr?`<span class="band">${band(x.pr)}</span>`:'<span class="old" style="text-decoration:none">Preço atualizado na loja</span>'));
   return `<article class="card${sold?' sold':''}">
   <div class="pic" style="background:${x.img?(x.bg||'#e1e1e1'):(BG[x.c]||'#f3ece4')}">${off&&!sold?`<span class="off">-${off}%</span>`:''}<span class="code">Nº ${x.id}</span>${pic}${sold?'<span class="soldtag">Esgotado</span>':''}</div>
   <h3>${esc(x.n)}</h3>
   <div class="prices">${price}</div>
-  ${sold?(x.alt?`<div class="sug">${x.alt.img?`<img src="${esc(x.alt.img)}" alt="" loading="lazy">`:''}<span><b>Esgotou, mas tem parecido</b>${esc(x.alt.n)}</span></div>`:'<p class="hint">Esta peça acabou na loja.</p>'):''}
+  ${sold?(x.alt?`<div class="sug">${x.alt.img?`<img src="${esc(x.alt.img)}" alt="" loading="lazy">`:''}<span><b>Esgotou, mas tem parecido</b>${esc(x.alt.n)}${x.alt.pr?`<br><span class="band">${band(x.alt.pr)}</span>`:''}</span></div>`:'<p class="hint">Esta peça acabou na loja.</p>'):''}
   <div class="btns">${btns}</div>
   </article>`;
 }
