@@ -130,7 +130,7 @@ nav.cats a{color:var(--rose)}
 .pic img{width:100%;height:100%;object-fit:contain}
 .sold .pic img{filter:saturate(.7);opacity:.7}
 .soldtag{position:absolute;left:0;right:0;bottom:0;background:var(--dark);color:var(--darkink);text-align:center;font-size:13px;padding:8px}
-.band{display:inline-block;font-size:12px;font-weight:400;color:var(--ink);background:var(--soft);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.band{display:inline-block;white-space:nowrap;font-size:12px;font-weight:400;color:var(--ink);background:var(--soft);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
 .sug .band{margin-top:4px;background:var(--card)}
 .hint{font-size:13px;color:var(--mute);margin:-6px 0 10px}
 .btn.alt{background:var(--dark);border-color:var(--dark);color:var(--darkink)}
@@ -202,7 +202,8 @@ const BG={'Vestidos':'#efe3da','Blusas':'#f3ece4','Calças e saias':'#e9e4dc','C
 
 /* COLEÇÕES = um vídeo do canal cada. id curto, t = título do vídeo */
 const COLS=[
-{id:'halloween',t:'5 Ideias de Looks para o Halloween'}
+{id:'halloween',t:'5 Ideias de Looks para o Halloween'},
+{id:'escritorio',t:'5 Ideias de Looks para o escritório'}
 ];
 
 /* PRODUTOS
@@ -215,13 +216,15 @@ const P=[
 {id:2,n:'Vestido de alcinha com estampa de fantasmas',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-fantasmas.jpg',p:null,pr:35,shein:'https://onelink.shein.com/64/6bcvq4fhoifu?ismg_ol=4xVWQamysxV_01_KOC-C'},
 {id:3,n:'Vestido regata verde com estampa de monstro',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-monstro-verde.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido gótico de manga longa com estampa de esqueleto',pr:45.34,img:'img/halloween-vestido-esqueleto.jpg',link:'https://onelink.shein.com/64/6bcwsfm4da0z?ismg_ol=L1pR22beh6H_01_KOC-C'}},  /* preços vistos em 15/12: verde R$ 39,03 · esqueleto R$ 45,34 */
 {id:4,n:'Vestido gótico de vampira com mangas de morcego',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-vampira.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido gótico com mangas de morcego e estampa, decote amarrado',pr:43.78,img:'img/halloween-vestido-morcego-romwe.jpg',link:'https://onelink.shein.com/64/6bcypln4iiw3?ismg_ol=LlsLXsV2Vas_01_KOC-C'}}  /* preços vistos em 15/12: vampira R$ 82,67 · morcego R$ 43,78 */,
-{id:5,n:'Vestido estampa de cartas com alças finas',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-cartas.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido estampa de cartas de manga longa (plus size, do G ao G5)',pr:100.13,img:'img/halloween-vestido-cartas-plus.jpg',link:'https://onelink.shein.com/64/6bczxa6r1tt1?ismg_ol=CvHeAOkMnix_01_KOC-C'}}  /* preços vistos em 15/12: cartas R$ 65,40 · cartas plus R$ 100,13 */
+{id:5,n:'Vestido estampa de cartas com alças finas',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-cartas.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido estampa de cartas de manga longa (plus size, do G ao G5)',pr:100.13,img:'img/halloween-vestido-cartas-plus.jpg',link:'https://onelink.shein.com/64/6bczxa6r1tt1?ismg_ol=CvHeAOkMnix_01_KOC-C'}}  /* preços vistos em 15/12: cartas R$ 65,40 · cartas plus R$ 100,13 */,
+{id:6,n:'Blusa gola boba de manga longa em suplex, marsala',c:'Blusas',col:'escritorio',img:'img/escritorio-blusa-gola-boba-marsala.jpg',p:null,pr:59.99,shein:'https://onelink.shein.com/64/6bd4sxwsrupi?ismg_ol=DgASfJOxS2A_01_KOC-C'},
+{id:7,n:'Calça pantalona cáqui de cintura alta',c:'Calças e saias',col:'escritorio',img:'img/escritorio-calca-pantalona-caqui.jpg',p:null,esgotado:true,alt:{n:'Calça pantalona listrada amarelo suave',pr:78.28,img:'img/escritorio-calca-listrada-amarela.jpg',link:'https://onelink.shein.com/64/6bd5b110g7xv?ismg_ol=BhrsbMcYvFh_01_KOC-C'}}  /* preços vistos em 15/12: cáqui R$ 117,91 · listrada R$ 78,28 */
 ];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const band=v=>v<=50?'até R$ 50':v<=100?'R$ 50 a R$ 100':'acima de R$ 100';
+const band=v=>v<=50?'até R$ 50':v<=100?'R$ 50 a 100':'acima de R$ 100';
 const used=CATS.filter(c=>P.some(x=>x.c===c));
 let cat='Todos',q='',col='';
 
