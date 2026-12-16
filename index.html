@@ -359,6 +359,7 @@ function parseCSV(t){const R=[];let row=[],f='',qt=false;t=t.replace(/^﻿/,'');
   if(f||row.length){row.push(f);R.push(row)}return R}
 const num=v=>{v=String(v||'').replace(/[R$\s]/g,'');if(/,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
 const slug=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const pic=v=>{v=String(v||'').trim();const m=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1000':(v||null)};
 const yes=v=>/^\s*(s|sim|x|yes|true|esgotad)/i.test(v||'');
 function fromSheet(text){
   const R=parseCSV(text);if(R.length<2)return false;
@@ -367,8 +368,8 @@ function fromSheet(text){
   R.slice(1).forEach((r,i)=>{const n=g(r,'nome');if(!n)return;
     const t=g(r,'video')||'Outros achados',id=slug(g(r,'codigo_video'))||slug(t)||'achados';
     if(!cols.some(c=>c.id===id))cols.push({id,t});
-    const x={id:parseInt(g(r,'numero'))||i+1,n,c:g(r,'categoria')||'Outros',col:id,img:g(r,'foto')||null,p:null,pr:num(g(r,'preco')),shopee:g(r,'link_shopee')||null,shein:g(r,'link_shein')||null};
-    if(yes(g(r,'esgotado'))){x.esgotado=true;const an=g(r,'parecido_nome'),al=g(r,'parecido_link');if(al)x.alt={n:an||'Peça parecida',img:g(r,'parecido_foto')||null,pr:num(g(r,'parecido_preco')),link:al}}
+    const x={id:parseInt(g(r,'numero'))||i+1,n,c:g(r,'categoria')||'Outros',col:id,img:pic(g(r,'foto')),p:null,pr:num(g(r,'preco')),shopee:g(r,'link_shopee')||null,shein:g(r,'link_shein')||null};
+    if(yes(g(r,'esgotado'))){x.esgotado=true;const an=g(r,'parecido_nome'),al=g(r,'parecido_link');if(al)x.alt={n:an||'Peça parecida',img:pic(g(r,'parecido_foto')),pr:num(g(r,'parecido_preco')),link:al}}
     items.push(x)});
   if(!items.length)return false;
   P=items;COLS=cols;build();pool=P.filter(x=>x.img&&!x.esgotado);queue=[];render();return true}
