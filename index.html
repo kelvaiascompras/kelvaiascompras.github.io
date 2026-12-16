@@ -100,21 +100,26 @@ nav.cats a{color:var(--rose)}
 <style>
 .vids{padding:64px 0 8px}
 .vids h2{font-size:clamp(36px,4.4vw,52px);margin:8px 0 28px}
+.vhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.arrows{display:flex;gap:8px;margin-bottom:30px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
+.arrows button:hover{border-color:var(--ink)}
+.vlist{scroll-behavior:smooth}
 .vlist{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .vid{flex:0 0 min(78%,300px);scroll-snap-align:start;border:0;background:var(--soft);border-radius:3px;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;overflow:hidden}
 .vid[aria-pressed=true]{outline:2px solid var(--rose)}
-.vid .covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;aspect-ratio:8/5;background:#e1e1e1}
+.vid .covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:100%;gap:2px;aspect-ratio:8/5;overflow:hidden;background:#e1e1e1}
 .vid .covers img{width:100%;height:100%;object-fit:cover;object-position:top}
 .vid .covers img:only-child{grid-column:1/-1;object-position:center 30%}
 .vid .t{padding:16px 18px 18px}
 .vid h3{font-size:24px;line-height:1.1}
 .vid small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
-@media(max-width:760px){.vids{padding:40px 0 0}.vids h2{margin-bottom:18px}.vlist{margin:0 -16px;padding:0 16px 4px}}
+@media(max-width:760px){.vids{padding:40px 0 0}.vids h2{margin-bottom:18px}.arrows{margin-bottom:20px}.arrows button{width:40px;height:40px}.vlist{margin:0 -16px;padding:0 16px 4px}}
 </style>
 <section class="vids" id="videos">
   <div class="wrap">
     <span class="label">Viu no vídeo? Está aqui</span>
-    <h2>Coleções dos <em style="color:var(--rose)">vídeos</em></h2>
+    <div class="vhead"><h2>Coleções dos <em style="color:var(--rose)">vídeos</em></h2><div class="arrows"><button id="vprev" aria-label="Coleção anterior">←</button><button id="vnext" aria-label="Próxima coleção">→</button></div></div>
     <div class="vlist" id="vlist"></div>
   </div>
 </section>
@@ -315,6 +320,28 @@ if(pool.length>=3){
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let k=0;
   if(!still&&pool.length>3)setInterval(()=>{if(document.hidden)return;setTile(k,nextItem());k=(k+1)%tiles.length},3800);
+}
+
+/* coleções: passam sozinhas, uma a uma, e voltam ao início */
+{
+  const vl=$('#vlist');let hold=0;
+  const cards=()=>[...vl.children];
+  function step(dir){
+    const cs=cards();if(cs.length<2)return;
+    const base=cs[0].offsetLeft, x=vl.scrollLeft, end=vl.scrollLeft+vl.clientWidth>=vl.scrollWidth-6;
+    let t;
+    if(dir>0)t=end?cs[0]:cs.find(c=>c.offsetLeft-base>x+6)||cs[0];
+    else t=x<6?cs[cs.length-1]:[...cs].reverse().find(c=>c.offsetLeft-base<x-6)||cs[0];
+    vl.scrollTo({left:t.offsetLeft-base,behavior:'smooth'});
+  }
+  const pause=ms=>{hold=Date.now()+ms};
+  ['pointerdown','touchstart','wheel','focusin'].forEach(ev=>vl.addEventListener(ev,()=>pause(10000),{passive:true}));
+  vl.addEventListener('mouseenter',()=>pause(1e9));vl.addEventListener('mouseleave',()=>pause(1500));
+  $('#vnext').addEventListener('click',()=>{step(1);pause(10000)});
+  $('#vprev').addEventListener('click',()=>{step(-1);pause(10000)});
+  vl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);pause(10000)}if(e.key==='ArrowLeft'){step(-1);pause(10000)}});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    setInterval(()=>{if(!document.hidden&&Date.now()>hold&&!col)step(1)},3500);
 }
 render();fromHash();
 }
