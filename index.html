@@ -209,7 +209,7 @@ const ICON={
 const BG={'Vestidos':'#efe3da','Blusas':'#f3ece4','Calças e saias':'#e9e4dc','Calçados':'#f1e2dc','Bolsas':'#ece4d9','Acessórios':'#eee8e2','Bijuterias':'#f2eadb'};
 
 /* COLEÇÕES = um vídeo do canal cada. id curto, t = título do vídeo */
-const COLS=[
+let COLS=[
 {id:'halloween',t:'5 Ideias de Looks para o Halloween'},
 {id:'escritorio',t:'5 Ideias de Looks para o escritório'},
 {id:'look-simples',t:'Um look simples mas lindo e baratinho ✨'},
@@ -223,7 +223,7 @@ const COLS=[
    pr = preço de referência, só para a faixa (até R$ 50 / R$ 50 a 100 / acima de R$ 100) · img = foto em img/ · p = preço (ou null para "ver preço na loja") · o = preço antigo
    shopee / shein = links de afiliada
    esgotado: true  → mostra "Esgotado"; alt = {n:'nome da sugestão', img:'foto em img/', link:'link de afiliada'} · bg = cor de fundo da foto */
-const P=[
+let P=[
 {id:1,n:'Vestido preto com gola e punhos brancos',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-gola-branca.jpg',p:null,pr:85.05,shein:'https://onelink.shein.com/64/6bcvjdqpjr0j?ismg_ol=DPxU2wwcTuA_01_KOC-C'},
 {id:2,n:'Vestido de alcinha com estampa de fantasmas',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-fantasmas.jpg',p:null,pr:35,shein:'https://onelink.shein.com/64/6bcvq4fhoifu?ismg_ol=4xVWQamysxV_01_KOC-C'},
 {id:3,n:'Vestido regata verde com estampa de monstro',c:'Vestidos',col:'halloween',img:'img/halloween-vestido-monstro-verde.jpg',bg:'#f6f6f6',p:null,esgotado:true,alt:{n:'Vestido gótico de manga longa com estampa de esqueleto',pr:45.34,img:'img/halloween-vestido-esqueleto.jpg',link:'https://onelink.shein.com/64/6bcwsfm4da0z?ismg_ol=L1pR22beh6H_01_KOC-C'}},  /* preços vistos em 15/12: verde R$ 39,03 · esqueleto R$ 45,34 */
@@ -247,18 +247,18 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const band=v=>v<=50?'até R$ 50':v<=100?'R$ 50 a 100':'acima de R$ 100';
-const used=CATS.filter(c=>P.some(x=>x.c===c));
+let used=[];
 let cat='Todos',q='',col='';
 
 function card(x){
   const off=x.o&&x.p?Math.round((1-x.p/x.o)*100):0, sold=!!x.esgotado;
   const pic=x.img?`<img src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:`<svg viewBox="0 0 100 100" aria-hidden="true">${ICON[x.c]||''}</svg>`;
   let btns='';
-  if(sold){btns=x.alt?`<a class="btn alt" href="${esc(x.alt.link)}" target="_blank" rel="noopener sponsored">Ver o parecido na Shein</a>`:'';}
+  if(sold){btns=x.alt?`<a class="btn alt" href="${esc(x.alt.link)}" target="_blank" rel="noopener sponsored">Ver o parecido na ${/shopee/i.test(x.alt.link)?'Shopee':'Shein'}</a>`:'';}
   else btns=(x.shopee?`<a class="btn shopee" href="${esc(x.shopee)}" target="_blank" rel="noopener sponsored">Ver na Shopee</a>`:'')+(x.shein?`<a class="btn shein" href="${esc(x.shein)}" target="_blank" rel="noopener sponsored">Ver na Shein</a>`:'');
   const price=sold?'':(x.p?`<span class="price">${brl(x.p)}</span>${x.o?`<span class="old">${brl(x.o)}</span>`:''}`:(x.pr?`<span class="band">${band(x.pr)}</span>`:'<span class="old" style="text-decoration:none">Preço atualizado na loja</span>'));
   return `<article class="card${sold?' sold':''}">
-  <div class="pic" style="background:${x.img?(x.bg||'#e1e1e1'):(BG[x.c]||'#f3ece4')}">${off&&!sold?`<span class="off">-${off}%</span>`:''}<span class="code">Nº ${x.id}</span>${pic}${sold?'<span class="soldtag">Esgotado</span>':''}</div>
+  <div class="pic" style="background:${x.img?(x.bg||'#efefef'):(BG[x.c]||'#f3ece4')}">${off&&!sold?`<span class="off">-${off}%</span>`:''}<span class="code">Nº ${x.id}</span>${pic}${sold?'<span class="soldtag">Esgotado</span>':''}</div>
   <h3>${esc(x.n)}</h3>
   <div class="prices">${price}</div>
   ${sold?(x.alt?`<div class="sug">${x.alt.img?`<img src="${esc(x.alt.img)}" alt="" loading="lazy">`:''}<span><b>Esgotou, mas tem parecido</b>${esc(x.alt.n)}${x.alt.pr?`<br><span class="band">${band(x.alt.pr)}</span>`:''}</span></div>`:'<p class="hint">Esta peça acabou na loja.</p>'):''}
@@ -276,11 +276,15 @@ function render(){
   document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',!col&&b.dataset.c===cat));
   document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===col));
 }
+function build(){
+used=[...CATS,...new Set(P.map(x=>x.c))].filter((c,i,a)=>c&&a.indexOf(c)===i&&P.some(x=>x.c===c));
 $('#cats').innerHTML=used.map(c=>`<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')+'<a href="#videos">Vídeos</a>';
 $('#tabs').innerHTML=['Todos',...used].map(c=>`<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('');
 $('#fcats').innerHTML=used.map(c=>`<li><a href="#destaques" data-f="${esc(c)}">${esc(c)}</a></li>`).join('');
 $('#vlist').innerHTML=COLS.map(v=>{const items=P.filter(x=>x.col===v.id),imgs=items.filter(x=>x.img).slice(0,2),ok=items.filter(x=>!x.esgotado).length;
   return `<button class="vid" data-v="${esc(v.id)}" aria-pressed="false"><div class="covers">${imgs.map(x=>`<img src="${esc(x.img)}" alt="" loading="lazy">`).join('')}</div><div class="t"><h3>${esc(v.t)}</h3><small>${items.length} peça${items.length>1?'s':''}${ok<items.length?` · ${items.length-ok} esgotada${items.length-ok>1?'s':''}`:''}</small></div></button>`}).join('');
+}
+build();
 function go(){$('#destaques').scrollIntoView({behavior:'smooth'})}
 function fromHash(){const h=location.hash.slice(1);if(COLS.some(v=>v.id===h)){col=h;cat='Todos';render();go()}}
 document.addEventListener('click',e=>{
@@ -295,7 +299,7 @@ $('#q').addEventListener('input',e=>{q=e.target.value;if(q){cat='Todos';col=''}r
 window.addEventListener('hashchange',fromHash);
 
 /* banner: passa por todas as peças disponíveis, cada uma uma vez antes de repetir */
-const pool=P.filter(x=>x.img&&!x.esgotado);
+let pool=P.filter(x=>x.img&&!x.esgotado);
 const tiles=[...document.querySelectorAll('#art .ph')], chip=$('#chip');
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let queue=shuffle(pool.slice()), shown=[];
@@ -343,6 +347,33 @@ if(pool.length>=3){
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     setInterval(()=>{if(!document.hidden&&Date.now()>hold&&!col)step(1)},3500);
 }
+
+/* PLANILHA: o site lê os produtos do Google Sheets publicado.
+   Se a planilha não carregar, usa a lista acima (e a última cópia salva no navegador). */
+const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vTmGSUvTr5kVCdTURNQEU800IwNLzUHTbPa9g-3sN3SlaHodr8G1s9CwY3Ca_yfpcofuoCc-NQvEHh6/pub?output=csv';
+function parseCSV(t){const R=[];let row=[],f='',qt=false;t=t.replace(/^﻿/,'');
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(qt){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else qt=false}else f+=ch}
+    else if(ch=='"')qt=true;else if(ch==','){row.push(f);f=''}
+    else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=ch}
+  if(f||row.length){row.push(f);R.push(row)}return R}
+const num=v=>{v=String(v||'').replace(/[R$\s]/g,'');if(/,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
+const slug=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const yes=v=>/^\s*(s|sim|x|yes|true|esgotad)/i.test(v||'');
+function fromSheet(text){
+  const R=parseCSV(text);if(R.length<2)return false;
+  const H=R[0].map(h=>slug(h).replace(/-/g,'_'));const g=(r,k)=>{const i=H.indexOf(k);return i<0?'':String(r[i]||'').trim()};
+  const items=[],cols=[];
+  R.slice(1).forEach((r,i)=>{const n=g(r,'nome');if(!n)return;
+    const t=g(r,'video')||'Outros achados',id=slug(g(r,'codigo_video'))||slug(t)||'achados';
+    if(!cols.some(c=>c.id===id))cols.push({id,t});
+    const x={id:parseInt(g(r,'numero'))||i+1,n,c:g(r,'categoria')||'Outros',col:id,img:g(r,'foto')||null,p:null,pr:num(g(r,'preco')),shopee:g(r,'link_shopee')||null,shein:g(r,'link_shein')||null};
+    if(yes(g(r,'esgotado'))){x.esgotado=true;const an=g(r,'parecido_nome'),al=g(r,'parecido_link');if(al)x.alt={n:an||'Peça parecida',img:g(r,'parecido_foto')||null,pr:num(g(r,'parecido_preco')),link:al}}
+    items.push(x)});
+  if(!items.length)return false;
+  P=items;COLS=cols;build();pool=P.filter(x=>x.img&&!x.esgotado);queue=[];render();return true}
+try{const c=localStorage.getItem('kel_planilha');if(c)fromSheet(c)}catch(_){}
+fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(fromSheet(t)){try{localStorage.setItem('kel_planilha',t)}catch(_){}fromHash()}}).catch(()=>{});
 render();fromHash();
 }
 </script>
