@@ -277,6 +277,9 @@ function render(){
   document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===col));
 }
 function build(){
+/* coleções do vídeo mais recente para o mais antigo: pela data_video da planilha; sem data, pelo maior número de peça */
+const top=id=>Math.max(0,...P.filter(x=>x.col===id).map(x=>x.id));
+COLS=COLS.slice().sort((a,b)=>((b.d||0)-(a.d||0))||(top(b.id)-top(a.id)));
 used=[...CATS,...new Set(P.map(x=>x.c))].filter((c,i,a)=>c&&a.indexOf(c)===i&&P.some(x=>x.c===c));
 $('#cats').innerHTML=used.map(c=>`<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')+'<a href="#videos">Vídeos</a>';
 $('#tabs').innerHTML=['Todos',...used].map(c=>`<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('');
@@ -360,6 +363,7 @@ function parseCSV(t){const R=[];let row=[],f='',qt=false;t=t.replace(/^﻿/,'');
 const num=v=>{v=String(v||'').replace(/[R$\s]/g,'');if(/,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
 const slug=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const pic=v=>{v=String(v||'').trim();const m=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1000':(v||null)};
+const day=v=>{const m=String(v||'').trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/)||null,iso=String(v||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m){const y=+m[3]<100?2000+ +m[3]:+m[3];return new Date(y,m[2]-1,m[1]).getTime()}if(iso)return new Date(iso[1],iso[2]-1,iso[3]).getTime();return 0};
 const yes=v=>/^\s*(s|sim|x|yes|true|esgotad)/i.test(v||'');
 function fromSheet(text){
   const R=parseCSV(text);if(R.length<2)return false;
@@ -367,7 +371,7 @@ function fromSheet(text){
   const items=[],cols=[];
   R.slice(1).forEach((r,i)=>{const n=g(r,'nome');if(!n)return;
     const t=g(r,'video')||'Outros achados',id=slug(g(r,'codigo_video'))||slug(t)||'achados';
-    if(!cols.some(c=>c.id===id))cols.push({id,t});
+    const dv=day(g(r,'data_video'));let cc=cols.find(c=>c.id===id);if(!cc)cols.push(cc={id,t,d:0});if(dv>cc.d)cc.d=dv;
     const x={id:parseInt(g(r,'numero'))||i+1,n,c:g(r,'categoria')||'Outros',col:id,img:pic(g(r,'foto')),p:null,pr:num(g(r,'preco')),shopee:g(r,'link_shopee')||null,shein:g(r,'link_shein')||null};
     if(yes(g(r,'esgotado'))){x.esgotado=true;const an=g(r,'parecido_nome'),al=g(r,'parecido_link');if(al)x.alt={n:an||'Peça parecida',img:pic(g(r,'parecido_foto')),pr:num(g(r,'parecido_preco')),link:al}}
     items.push(x)});
