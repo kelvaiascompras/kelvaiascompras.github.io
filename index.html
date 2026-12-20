@@ -108,7 +108,7 @@ nav.cats a{color:var(--rose)}
 .vlist{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .vid{flex:0 0 min(78%,300px);scroll-snap-align:start;border:0;background:var(--soft);border-radius:3px;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;overflow:hidden}
 .vid[aria-pressed=true]{outline:2px solid var(--rose)}
-.vid .covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:100%;gap:2px;aspect-ratio:8/5;overflow:hidden;background:#e1e1e1}
+.vid .covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:100%;gap:2px;aspect-ratio:8/5;overflow:hidden;background:var(--rosebg)}
 .vid .covers img{width:100%;height:100%;object-fit:cover;object-position:top}
 .vid .covers img:only-child{grid-column:1/-1;object-position:center 30%}
 .vid .t{padding:16px 18px 18px}
@@ -285,7 +285,7 @@ $('#cats').innerHTML=used.map(c=>`<button data-c="${esc(c)}" aria-pressed="false
 $('#tabs').innerHTML=['Todos',...used].map(c=>`<button data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('');
 $('#fcats').innerHTML=used.map(c=>`<li><a href="#destaques" data-f="${esc(c)}">${esc(c)}</a></li>`).join('');
 $('#vlist').innerHTML=COLS.map(v=>{const items=P.filter(x=>x.col===v.id),imgs=items.filter(x=>x.img).slice(0,2),ok=items.filter(x=>!x.esgotado).length;
-  return `<button class="vid" data-v="${esc(v.id)}" aria-pressed="false"><div class="covers">${imgs.map(x=>`<img src="${esc(x.img)}" alt="" loading="lazy">`).join('')}</div><div class="t"><h3>${esc(v.t)}</h3><small>${items.length} peça${items.length>1?'s':''}${ok<items.length?` · ${items.length-ok} esgotada${items.length-ok>1?'s':''}`:''}</small></div></button>`}).join('');
+  return `<button class="vid" data-v="${esc(v.id)}" aria-pressed="false"><div class="covers">${imgs.map(x=>`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`).join('')}</div><div class="t"><h3>${esc(v.t)}</h3><small>${items.length} peça${items.length>1?'s':''}${ok<items.length?` · ${items.length-ok} esgotada${items.length-ok>1?'s':''}`:''}</small></div></button>`}).join('');
 }
 build();
 function go(){$('#destaques').scrollIntoView({behavior:'smooth'})}
